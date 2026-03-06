@@ -1,0 +1,15 @@
+[project]
+name = "stremio-pydantic"
+version = "0.1.0"
+description = "Pydantic models for Stremio"
+authors = [
+    { name = "Izu", email = "ccatdev@proton.me" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.7,<0.11.0"]
+build-backend = "uv_build"
