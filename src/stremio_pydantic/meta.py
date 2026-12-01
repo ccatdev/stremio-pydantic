@@ -52,7 +52,7 @@ class MetaPreview(BaseModel):
 class Video(BaseModel):
     id: str
     title: str
-    released: datetime
+    released: datetime | None = None
     thumbnail: str | None = None
     streams: list[Stream] | None = None
     available: bool | None = None
