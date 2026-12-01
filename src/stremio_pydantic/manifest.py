@@ -1,32 +1,29 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
-from pydantic.alias_generators import to_camel
+from .base import StremioBaseModel
 
 
-class ExtraProperty(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True)
-
+class ExtraProperty(StremioBaseModel):
     name: str
     is_required: bool | None = None
     options: list[str] | None = None
     options_limit: int | None = None
 
 
-class CatalogEntry(BaseModel):
+class CatalogEntry(StremioBaseModel):
     type: str
     id: str
     name: str | None = None
     extra: list[ExtraProperty] | None = None
 
 
-class AddonCatalogEntry(BaseModel):
+class AddonCatalogEntry(StremioBaseModel):
     type: str
     id: str
     name: str
 
 
-class ConfigEntry(BaseModel):
+class ConfigEntry(StremioBaseModel):
     key: str
     type: Literal["text", "number", "password", "checkbox", "select"]
     default: str | None = None
@@ -35,26 +32,20 @@ class ConfigEntry(BaseModel):
     required: bool | None = None
 
 
-class ResourceObject(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True)
-
+class ResourceObject(StremioBaseModel):
     name: str
     types: list[str]
     id_prefixes: list[str] | None = None
 
 
-class BehaviorHints(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True)
-
+class BehaviorHints(StremioBaseModel):
     adult: bool | None = None
     p2p: bool | None = None
     configurable: bool | None = None
     configuration_required: bool | None = None
 
 
-class Manifest(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True)
-
+class Manifest(StremioBaseModel):
     id: str
     name: str
     description: str

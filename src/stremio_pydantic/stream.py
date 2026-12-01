@@ -1,20 +1,19 @@
-from pydantic import BaseModel, ConfigDict, Field
-from pydantic.alias_generators import to_camel
+from pydantic import Field
+
+from stremio_pydantic.base import StremioBaseModel
 
 
-class SourceObject(BaseModel):
+class SourceObject(StremioBaseModel):
     url: str
     bytes: int | None = None
 
 
-class ProxyHeaders(BaseModel):
+class ProxyHeaders(StremioBaseModel):
     request: dict[str, str] | None = None
     response: dict[str, str] | None = None
 
 
-class BehaviorHints(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True)
-
+class BehaviorHints(StremioBaseModel):
     country_whitelist: list[str] | None = None
     not_web_ready: bool | None = None
     binge_group: str | None = None
@@ -24,15 +23,13 @@ class BehaviorHints(BaseModel):
     filename: str | None = None
 
 
-class Subtitle(BaseModel):
+class Subtitle(StremioBaseModel):
     id: str
     url: str
     lang: str
 
 
-class Stream(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, validate_by_name=True)
-
+class Stream(StremioBaseModel):
     url: str | None = None
     yt_id: str | None = None
     info_hash: str | None = None

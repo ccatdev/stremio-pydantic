@@ -1,16 +1,15 @@
-from pydantic import BaseModel
-
+from .base import StremioBaseModel
 from .meta import Meta, MetaPreview
 from .stream import Stream
 
 
-class MetaResponse(BaseModel):
+class MetaResponse(StremioBaseModel):
     meta: Meta
 
 
-class CatalogResponse(BaseModel):
+class CatalogResponse(StremioBaseModel):
     metas: list[MetaPreview]
 
 
-class StreamResponse(BaseModel):
+class StreamResponse(StremioBaseModel):
     streams: list[Stream]

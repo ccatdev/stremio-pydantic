@@ -1,8 +1,9 @@
 from datetime import datetime
 from enum import StrEnum, auto
 
-from pydantic import BaseModel, HttpUrl
+from pydantic import HttpUrl
 
+from .base import StremioBaseModel
 from .stream import Stream
 
 
@@ -11,7 +12,7 @@ class TrailerType(StrEnum):
     CLIP = "Clip"
 
 
-class Trailer(BaseModel):
+class Trailer(StremioBaseModel):
     source: str
     type: TrailerType
 
@@ -23,23 +24,23 @@ class MetaType(StrEnum):
     TV = auto()
 
 
-class MetaLink(BaseModel):
+class MetaLink(StremioBaseModel):
     name: str
     category: str
     url: str
 
 
-class MetaPreview(BaseModel):
+class MetaPreview(StremioBaseModel):
     id: str
     type: str | MetaType
     name: str
 
     poster: HttpUrl
-    posterShape: str | None = None
+    poster_shape: str | None = None
 
     genres: list[str] | None = None
-    imdbRating: str | None = None
-    releaseInfo: str | None = None
+    imdb_rating: str | None = None
+    release_info: str | None = None
 
     director: list[str] | None = None
     cast: list[str] | None = None
@@ -49,7 +50,7 @@ class MetaPreview(BaseModel):
     trailers: list[Trailer] | list[Stream] | None = None
 
 
-class Video(BaseModel):
+class Video(StremioBaseModel):
     id: str
     title: str
     released: datetime | None = None
@@ -62,8 +63,8 @@ class Video(BaseModel):
     overview: str | None = None
 
 
-class BehaviorHints(BaseModel):
-    defaultVideoId: str | None = None
+class BehaviorHints(StremioBaseModel):
+    default_video_id: str | None = None
 
 
 class Meta(MetaPreview):
@@ -81,4 +82,4 @@ class Meta(MetaPreview):
     awards: str | None = None
     website: HttpUrl | None = None
 
-    behaviorHints: BehaviorHints | None = None
+    behavior_hints: BehaviorHints | None = None
