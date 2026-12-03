@@ -1,6 +1,7 @@
 from pydantic import Field
 
 from stremio_pydantic.base import StremioBaseModel
+from stremio_pydantic.subtitle import Subtitle
 
 
 class SourceObject(StremioBaseModel):
@@ -21,12 +22,6 @@ class BehaviorHints(StremioBaseModel):
     video_hash: str | None = None
     video_size: int | None = None
     filename: str | None = None
-
-
-class Subtitle(StremioBaseModel):
-    id: str
-    url: str
-    lang: str
 
 
 class Stream(StremioBaseModel):
